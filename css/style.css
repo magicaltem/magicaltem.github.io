@@ -24,18 +24,6 @@ body {
 
 @media (max-width: 780px) {
 
-    /* SM SCREEN */
-    #main-content {
-        display: flex;
-        flex-direction: column;
-
-        max-width: 330px;
-        min-height: 95vh;
-
-        position: relative;
-        z-index: 2;
-    }
-
     #background {
         position: absolute;
         z-index: -1;
@@ -131,7 +119,6 @@ a {
 
 .box-mask {
     mask-image: linear-gradient(to right, transparent, black 30px, black 90%, transparent);
-    width: fit-content;
 }
 
 .box {
@@ -157,31 +144,23 @@ a {
 
 /*========== HEADER ==========*/
 
-
-
 header .box {
     background-color: var(--color-3);
 }
 
-@media (max-width: 780px) {
-    nav {
-        width: 1fr;
-        display: flex;
-    }
-
+header {
+    width: 800px;
 }
 
-@media (min-width: 780px) {
+@media (max-width: 780px) {
     header {
-        width: 800px;
-    }
-
-    nav {
         width: 100%;
-        margin: auto;
-        display: flex;
     }
+}
 
+nav {
+    width: 1fr;
+    display: flex;
 }
 
 nav a {
@@ -209,6 +188,39 @@ nav a.current-page {
 }
 
 /*========== MAIN ==========*/
+#home-updates .box-inner {
+    height: 50vh;
+    overflow-y: auto;
+}
+
+main section {
+    margin: 0px;
+}
+
+#home-intro {
+    width: 1fr;
+}
+
+#home-updates {
+    width: 1fr;
+}
+
+.update-divider {
+    text-align: center;
+    color: var(--color-3);
+}
+
+#error-return-button {
+    width: 90%;
+    align-self: center;
+    justify-self: center;
+}
+
+@media (max-width: 500px) {
+    main {
+        flex-direction: column;
+    }
+}
 
 @media (max-width: 780px) {
     #home-updates .box-inner {
@@ -234,38 +246,6 @@ nav a.current-page {
         font-size: 10px;
     }
 }
-
-@media (min-width: 780px) {
-    #home-updates .box-inner {
-        height: 50vh;
-        overflow-y: auto;
-    }
-
-    main section {
-        margin: 0px;
-    }
-
-    #home-intro {
-        width: 1fr;
-    }
-
-    #home-updates {
-        width: 1fr;
-    }
-
-    .update-divider {
-        text-align: center;
-        color: var(--color-3);
-    }
-
-    #error-return-button {
-        width: 90%;
-        align-self: center;
-        justify-self: center;
-    }
-}
-
-
 
 .update-report {
     border: var(--color-3) dotted;
