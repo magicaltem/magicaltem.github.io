@@ -21,6 +21,47 @@ body {
 .flex {
     display: flex;
 }
+#main-content {
+    display: flex;
+    flex-direction: column;
+
+    margin: auto;
+    width: 800px;
+    min-height: 95vh;
+
+    position: relative;
+    z-index: 2;
+}
+
+#background {
+    position: absolute;
+    z-index: -1;
+    margin: auto;
+    width: 100%;
+    min-height: 95vh;
+
+    background: url("../images/gate3.png") no-repeat center;
+    background-size: 660px 1000px;
+    mask-image: radial-gradient(black 30%, transparent 70%, transparent);
+    opacity: 30%;
+}
+
+p,
+h3 {
+    margin: 0px;
+    font-size: 1.5rem;
+    color: var(--color-1);
+}
+
+h1 {
+    font-size: 1.7rem;
+    color: var(--color-1);
+}
+
+h2 {
+    font-size: 1.7rem;
+    color: var(--color-1);
+}
 
 @media (max-width: 780px) {
 
@@ -35,6 +76,10 @@ body {
         background-size: 460px 95vh;
         mask-image: radial-gradient(black 20%, transparent 60%, transparent);
         opacity: 30%;
+    }
+
+    #main-content {
+        width: 100%;
     }
 
     p,
@@ -55,55 +100,6 @@ body {
     }
 
 }
-
-
-@media (min-width: 780px) {
-
-    /* LG SCREEN */
-    #main-content {
-        display: flex;
-        flex-direction: column;
-
-        margin: auto;
-        width: 800px;
-        min-height: 95vh;
-
-        position: relative;
-        z-index: 2;
-    }
-
-    #background {
-        position: absolute;
-        z-index: -1;
-        margin: auto;
-        width: 100%;
-        min-height: 95vh;
-
-        background: url("../images/gate3.png") no-repeat center;
-        background-size: 660px 1000px;
-        mask-image: radial-gradient(black 30%, transparent 70%, transparent);
-        opacity: 30%;
-    }
-
-    p,
-    h3 {
-        margin: 0px;
-        font-size: 1.5rem;
-        color: var(--color-1);
-    }
-
-    h1 {
-        font-size: 1.7rem;
-        color: var(--color-1);
-    }
-
-    h2 {
-        font-size: 1.7rem;
-        color: var(--color-1);
-    }
-}
-
-
 
 p,
 h1,
@@ -216,7 +212,7 @@ main section {
     justify-self: center;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 500px), (orientation: portrait) {
     main {
         flex-direction: column;
     }
