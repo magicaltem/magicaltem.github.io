@@ -114,7 +114,7 @@ a {
 /*---------- boxes ----------*/
 
 .box-mask {
-    mask-image: linear-gradient(to right, transparent, black 30px, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
 .box {
@@ -174,6 +174,12 @@ nav a {
 
     font-size: 20px;
     color: var(--color-1);
+}
+
+@media (max-width: 500px) {
+    nav a  {
+       font-size: 15px;
+    }
 }
 
 nav a.current-page {
