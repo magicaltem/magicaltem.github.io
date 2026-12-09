@@ -218,7 +218,7 @@ main section {
     justify-self: center;
 }
 
-@media (max-width: 500px), (orientation: portrait) {
+@media (max-width: 500px) {
     main {
         flex-direction: column;
     }
@@ -258,7 +258,7 @@ main section {
 #error {
     text-align: center;
     margin: 0 1em;
-    width: 80%;
+    width: 100%;
     flex: 1;
     align-self: center;
 }
