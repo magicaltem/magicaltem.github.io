@@ -7,9 +7,10 @@
 }
 
 :root {
-    --color-1: #5a5a5a;
-    --color-2: #71baff;
-    --color-3: #d3d3d3;
+    --gray: #5a5a5a;
+    --light-blue: #bbd6e6;
+    --light-pink: #ebcce4;
+    --light-gray: #d3d3d3;
 }
 
 /*========== GLOBAL ==========*/
@@ -23,7 +24,6 @@ body {
 }
 #main-content {
     display: flex;
-    flex-direction: column;
 
     margin: auto;
     width: 800px;
@@ -49,18 +49,19 @@ body {
 p,
 h3 {
     margin: 0px;
-    font-size: 1.5rem;
-    color: var(--color-1);
+    font-size: 1em;
+    color: var(--gray);
 }
 
 h1 {
-    font-size: 1.7rem;
-    color: var(--color-1);
+    font-size: 1.7em;
+    color: var(--gray);
 }
 
 h2 {
-    font-size: 1.7rem;
-    color: var(--color-1);
+    letter-spacing: 0.1em;
+    font-size: 1em;
+    color: var(--gray);
 }
 
 @media (max-width: 780px) {
@@ -80,28 +81,29 @@ h2 {
 
     #main-content {
         width: 100%;
+        flex-direction: column;
     }
 
     p,
     h3 {
         margin: 0px;
-        font-size: 1rem;
-        color: var(--color-1);
+        font-size: 1em;
+        color: var(--gray);
     }
 
     h1 {
-        font-size: 1.2rem;
-        color: var(--color-1);
+        font-size: 1.2em;
+        color: var(--gray);
     }
 
     h2 {
-        font-size: 1.2rem;
-        color: var(--color-1);
+        font-size: 1.2em;
+        color: var(--gray);
     }
 
 }
 
-p, h1, h2, h3, a {
+p, h1, h2, h3, a, button {
     font-family: "MS Gothic", monospace;
 }
 
@@ -112,21 +114,38 @@ p {
 /*---------- boxes ----------*/
 
 .box-mask {
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: 
+    linear-gradient(to right, transparent, black 20px, black calc(100% - 30px), transparent), 
+    linear-gradient(to bottom, black);
+    mask-composite: intersect;
 }
 
 .box {
-    background-color: var(--color-3);
+    background-color: var(--light-gray);
     padding: 0.1em 2.5em;
 }
 
 .box-title {
-    background-color: var(--color-3);
+    background-color: var(--light-gray);
     padding: 0.2em 1.5em;
     margin-bottom: auto;
     border-radius: 0px 100px 0px 0px;
     width: fit-content;
     color: white;
+}
+
+.pink-box {
+    background-color: var(--light-pink);
+}
+.box-title:has(~.pink-box) {
+    background-color: var(--light-pink);
+}
+
+.blue-box {
+    background-color: var(--light-blue);
+}
+.box-title:has(~.blue-box) {
+    background-color: var(--light-blue);
 }
 
 .box-inner {
@@ -136,61 +155,107 @@ p {
     border-radius: 5px;
 }
 
-/*========== HEADER ==========*/
-
-header .box {
-    background-color: var(--color-3);
-}
-
-header {
-    width: 800px;
-}
-
-@media (max-width: 780px) {
-    header {
-        width: 100%;
-    }
-}
-
+/*========== NAVIGATION ==========*/
 nav {
-    width: 1fr;
     display: flex;
+    flex-direction: column;
+}
+
+#navigation h2 {
+    color: white;
+    margin: 10px;     
+}
+
+#menu-button {
+    margin: 10px 0;
+    display: none;
+    color: white;   
+    border: none;
+    background: none;
+    font-size: 2em;
 }
 
 nav a {
-    margin: 0px 5px;
+    margin: 10px 0px;
     flex: 1 1 0;
-    height: 30px;
-    background-color: var(--color-3);
+    background-color: var(--light-gray);
     border-radius: 5px;
-    border: 2px solid var(--color-3);
+    border: 2px solid var(--light-gray);
 
     text-decoration: none;
     font-family: "MS Gothic", monospace;
     text-align: center;
     align-content: center;
 
-    font-size: 20px;
-    color: var(--color-1);
+    font-size: 1em;
+    color: var(--gray);
 }
 
-@media (max-width: 500px) {
-    nav a  {
-       font-size: 15px;
+@media (max-width: 780px) {
+    
+    #navigation {
+        position: relative;
+        top: -10px;
+    }
+
+    nav {
+        width: 1fr;
+        flex-direction: row;
+    }
+
+    nav a {
+        margin: 0px 5px;
+    }
+}
+
+@media (max-width: 550px) {
+    #navigation .box {
+        display: flex;
+    }
+
+    #navigation nav {
+        flex-direction: column;
+    }
+
+    #nav-box {
+        position: absolute;
+        width: 100%;
+        z-index: 100;
+    }
+
+    #nav-box .box-inner {
+        width: 100%;
+    }
+
+    #navigation nav a {
+        margin: 5px;
+        padding: 10px;
+    }
+
+    #menu-button {
+        position: relative;
+        z-index: 100;
+        display: block;
+        margin-left: auto;
+    }
+
+    .hidden {
+        display: none;
     }
 }
 
 nav a.current-page {
     background: none;
     pointer-events: none;
-    color: var(--color-3);
-    border: 2px dotted var(--color-3);
+    color: var(--light-gray);
+    border: 2px dotted var(--light-gray);
 }
 
 /*========== MAIN ==========*/
 #home-updates .box-inner {
     height: 50vh;
     overflow-y: auto;
+    scrollbar-width: none;
 }
 
 main section {
@@ -207,7 +272,7 @@ main section {
 
 .update-divider {
     text-align: center;
-    color: var(--color-3);
+    color: var(--light-gray);
 }
 
 #error-return-button {
@@ -216,7 +281,7 @@ main section {
     justify-self: center;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 650px) {
     main {
         flex-direction: column;
     }
@@ -241,23 +306,19 @@ main section {
     }
 
     .update-divider {
-        text-align: center;
-        color: var(--color-3);
         font-size: 10px;
     }
 }
 
 .update-report {
-    border: var(--color-3) dotted;
+    border: var(--light-gray) dotted;
     margin: 10px 0px;
     padding: 5px 10px;
 }
 
 #error {
     text-align: center;
-    margin: 0 1em;
     width: 100%;
-    flex: 1;
     align-self: center;
 }
 
