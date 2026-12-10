@@ -282,7 +282,7 @@ nav a.current-page {
 }
 
 main {
-    mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 20px, black calc(100% - 20px), transparent);
     padding-bottom: 50px;
     height: 90vh;
     overflow-y: auto;
