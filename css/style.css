@@ -24,7 +24,8 @@ body {
 }
 #main-content {
     display: flex;
-
+    display: flex;
+    
     margin: auto;
     width: 800px;
     min-height: 95vh;
@@ -36,8 +37,8 @@ body {
 #background {
     position: absolute;
     z-index: -100;
-    width: 98%;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
 
     background: url("../images/gate3.png") no-repeat center;
     mask-image: radial-gradient(black 30%, transparent 70%, transparent);
@@ -67,7 +68,7 @@ h2 {
     #background {
         width: 98%;
         height: 90vh;
-        background-size: 100%;
+        background-size: 100vw;
     }
 
     #main-content {
@@ -113,10 +114,7 @@ p {
 /*---------- boxes ----------*/
 
 .box-mask {
-    mask-image: 
-    linear-gradient(to right, transparent, black 20px, black calc(100% - 30px), transparent), 
-    linear-gradient(to bottom, black);
-    mask-composite: intersect;
+    mask-image: linear-gradient(to right, transparent, black 20px, black calc(100% - 30px), transparent);
 }
 
 .box {
@@ -160,6 +158,31 @@ nav {
     flex-direction: column;
 }
 
+@media (min-width: 780px) {
+
+    #navigation .box {
+        padding: 10px;
+        margin-right: 10px;
+    }
+
+    #navigation {
+        margin-top: -10px;
+    }
+
+    #navigation > .box-mask:first-child {
+        mask-image: none;
+    }
+
+    #nav-box .box {
+        padding-bottom: 50px;
+    }
+
+    #nav-box {
+        mask-image: linear-gradient(to bottom, black calc(100% - 30px), transparent);
+    }
+}
+
+
 #navigation h2 {
     color: white;
     margin: 10px;     
@@ -193,6 +216,7 @@ nav a {
 @media (max-width: 780px) {
     
     #navigation {
+        width: 100%;
         position: relative;
         top: -10px;
     }
@@ -257,6 +281,14 @@ nav a.current-page {
     scrollbar-width: none;
 }
 
+main {
+    mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent);
+    padding-bottom: 50px;
+    height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
 main section {
     margin: 0px;
 }
@@ -280,16 +312,14 @@ main section {
     justify-self: center;
 }
 
-@media (max-width: 650px) {
-    main {
-        flex-direction: column;
-    }
-}
-
 @media (max-width: 780px) {
     #home-updates .box-inner {
         height: 200px;
         overflow-y: auto;
+    }
+
+    main {
+        height: 80vh
     }
 
     main section {
@@ -318,7 +348,6 @@ main section {
 #error {
     text-align: center;
     width: 100%;
-    align-self: center;
 }
 
 
