@@ -1,0 +1,27 @@
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.gallery-item {
+    height: 200px;
+    flex-grow: 1;
+}
+.gallery-item.big {
+    height: 280px;
+}
+.gallery-item.small {
+    width: 150px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    mask-image: 
+    linear-gradient(to right, transparent, black 30px, black calc(100% - 30px), transparent),
+    linear-gradient(to bottom, transparent, black 30px, black calc(100% - 30px), transparent);
+    mask-composite: intersect;
+}
