@@ -278,7 +278,7 @@ nav a.current-page {
 #home-updates .box-inner {
     height: 50vh;
     overflow-y: auto;
-    scrollbar-width: none;
+    scrollbar-width: thin;
 }
 
 main {
@@ -314,7 +314,6 @@ main section {
 
 @media (max-width: 780px) {
     #home-updates .box-inner {
-        height: 200px;
         overflow-y: auto;
     }
 
